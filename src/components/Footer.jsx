@@ -7,20 +7,62 @@ const Footer = () => {
       <p className="text-center font-thin text-xl sm:text-xl md:text-3xl">
         For any kind of query fill the form below.
       </p>
-      <form className="flex flex-col gap-4 my-8 justify-center items-center">
+      <form className="flex flex-col gap-4 my-8 justify-center items-center w-full">
         <input
           type="text"
-          className="rounded-xl p-3 max-w-xl min-w-[80vw] lg:min-w-[60vw]"
+          className="
+      rounded-xl 
+      p-3 
+      w-[90vw] sm:w-[80vw] md:w-[70vw] lg:w-[60vw] xl:w-[50vw] 
+      max-w-xl 
+      focus:outline-none focus:ring-2 focus:ring-purple-500
+      transition
+    "
           placeholder="Enter Full Name"
         />
+
         <input
           type="text"
-          className="rounded-xl p-3 max-w-xl min-w-[80vw] lg:min-w-[60vw]"
+          className="
+      rounded-xl 
+      p-3 
+      w-[90vw] sm:w-[80vw] md:w-[70vw] lg:w-[60vw] xl:w-[50vw] 
+      max-w-xl 
+      focus:outline-none focus:ring-2 focus:ring-purple-500
+      transition
+    "
           placeholder="Enter Email"
         />
-        <textarea className="rounded-xl max-w-xl p-3 min-w-[80vw] lg:min-w-[60vw]" rows="5" placeholder="Enter Message"></textarea>
 
-        <button className="mx-auto rounded bg-purple-600 p-1 sm:px-2 md:px-4 md:py-2 font-semibold text-white hover:text-purple-600 hover:border hover:border-purple-700 hover:bg-transparent border border-transparent min-w-[10vw]  focus:outline-none">
+        <textarea
+          rows="5"
+          className="
+      rounded-xl 
+      p-3 
+      w-[90vw] sm:w-[80vw] md:w-[70vw] lg:w-[60vw] xl:w-[50vw] 
+      max-w-xl 
+      focus:outline-none focus:ring-2 focus:ring-purple-500
+      transition
+    "
+          placeholder="Enter Message"
+        ></textarea>
+
+        <button
+          className="
+      mx-auto 
+      rounded 
+      bg-purple-600 
+      text-white 
+      font-semibold 
+      w-[40vw] sm:w-[30vw] md:w-[20vw] lg:w-[15vw] 
+      p-2 sm:p-3 md:p-4 
+      hover:text-purple-600 
+      hover:border hover:border-purple-700 
+      hover:bg-transparent 
+      transition 
+      focus:outline-none
+    "
+        >
           Submit
         </button>
       </form>
