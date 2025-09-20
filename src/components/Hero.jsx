@@ -20,7 +20,7 @@ const Hero = () => {
                 FrontEnd Developer
               </span>
 
-              <p className="my-2 max-w-xl py-6 font-light tracking-tighter text-neutral-600 lg:text-lg">
+              <p className="my-2 max-w-xl py-6 font-light tracking-tighter text-neutral-600 lg:text-lg ">
                 Computer science graduate seeking roles in web development.
                 <br />
                 Proficient in JavaScript and React Js used in web development

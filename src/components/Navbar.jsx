@@ -14,7 +14,7 @@ const Navbar = () => {
           {"<Devanshu/>"}
         </h1>
       </div>
-      <div className="m-8 flex items-center justify-center lg:gap-4 gap-0 md:gap-2">
+      <div className="m-8 flex items-center justify-center lg:gap-4 gap-0 md:gap-2 mr-0 lg:mr-8">
         <FaInstagram className=" mx-2 lg:mx-4 h-6 md:h-7 lg:h-10 xl:h-12 w-6 cursor-pointer text-gray-600 hover:text-pink-500 hover:scale-110" />
         <FaSquareXTwitter className=" mx-2 lg:mx-4 h-6 md:h-7 lg:h-10 xl:h-12 w-6  cursor-pointer text-gray-600 hover:text-blue-400 hover:scale-110" />
         <FaLinkedin className=" mx-2 lg:mx-4 h-6 md:h-7 lg:h-10 xl:h-12 w-6  cursor-pointer text-gray-600 hover:text-blue-700 hover:scale-110" />

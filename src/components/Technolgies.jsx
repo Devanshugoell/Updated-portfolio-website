@@ -11,7 +11,7 @@ const Technologies = () => {
   return (
     <>
       <div className="border-b border-neutral-900 pb-24">
-        <h1 className="my-20 text-center font-light text-4xl sm:text-5xl lg:text-7xl xl:text-6xl">Technologies</h1>
+        <h1 className="my-20 text-center font-light text-4xl sm:text-5xl md:text-6xl">Technologies</h1>
         <div className="flex flex-wrap items-center justify-center gap-10 sm:gap-8 md:gap-6 lg:gap-5">
           <div className="rounded-2xl border-4 border-neutral-800 p-4 cursor-pointer">
             <FaHtml5 className="text-7xl text-[#F7611D] hover:scale-125 transition-transform duration-300" />
