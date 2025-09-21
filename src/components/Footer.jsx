@@ -54,8 +54,8 @@ const Footer = () => {
       bg-purple-600 
       text-white 
       font-semibold 
-      w-[40vw] sm:w-[30vw] md:w-[20vw] lg:w-[15vw] 
-      p-2 sm:p-3 md:p-4 
+      w-[40vw] sm:w-[30vw] md:w-[20vw] lg:w-[10vw] 
+      px-2 py-1 sm:px-3  md:px-4 md:py-2 lg:py-3
       hover:text-purple-600 
       hover:border hover:border-purple-700 
       hover:bg-transparent 
