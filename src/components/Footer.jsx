@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 const Footer = () => {
   return (
     <>
@@ -47,7 +49,7 @@ const Footer = () => {
           placeholder="Enter Message"
         ></textarea>
 
-        <button
+        <motion.button
           className="
       mx-auto 
       rounded 
@@ -57,14 +59,18 @@ const Footer = () => {
       w-[40vw] sm:w-[30vw] md:w-[20vw] lg:w-[10vw] 
       px-2 py-1 sm:px-3  md:px-4 md:py-2 lg:py-3
       hover:text-purple-600 
-      hover:border hover:border-purple-700 
+      hover:border-2 hover:border-purple-700 hover:font-bold 
       hover:bg-transparent 
       transition 
       focus:outline-none
     "
+          onClick={(e) => {
+            e.preventDefault();
+            alert("Form submission is currently disabled.");
+          }}
         >
           Submit
-        </button>
+        </motion.button>
       </form>
     </>
   );
