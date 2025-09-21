@@ -18,7 +18,7 @@ const Technologies = () => {
       transition: {
         duration: duration,
         ease: "linear",
-        repeat : Infinity,
+        repeat : 1,
         repeatType: "reverse",
       },
     },
@@ -28,6 +28,7 @@ const Technologies = () => {
     <>
       <div className="border-b border-neutral-900 pb-24">
         <motion.h1
+         viewport={{ once: true }}
         whileInView={{ opacity: 1, y: 0 }}
         initial={{ opacity: 0, y: 100 }}
         transition={{ duration: 1.5 }}
