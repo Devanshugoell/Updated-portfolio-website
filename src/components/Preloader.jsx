@@ -37,7 +37,7 @@ const Preloader = () => {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 1.2 }}
           transition={{ duration: 0.3 }}
-          className="text-purple-500 text-5xl sm:text-6xl select-none lora-font"
+          className="text-purple-800 text-5xl sm:text-6xl select-none lora-font"
         >
           {greetings[index]}
         </motion.div>
