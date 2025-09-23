@@ -40,7 +40,7 @@ const Experience = () => {
                   {visibleTech.map((tech, ind) => (
                     <span
                       key={ind}
-                      className="bg-neutral-800 text-purple-700 rounded-md p-1 my-2"
+                      className="bg-neutral-800 text-purple-700 rounded-md p-1 my-2 active:bg-purple-700 active:text-black"
                     >
                       {tech}
                     </span>
