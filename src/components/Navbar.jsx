@@ -10,7 +10,7 @@ const Navbar = () => {
       {/* <img src={logo} alt="Website Logo" className="lg:w-52 xl:w-60 md:w-48 sm:w-40 w-36 " /> */}
 
       <div>
-        <h1 className="xl:text-[2rem] lg:text-3xl cursor-pointer md:text-2xl text-xl font-light text-purple-500 italic selection:bg-white selection:text-black fira-code">
+        <h1 className="xl:text-[2rem] lg:text-3xl cursor-pointer md:text-2xl text-xl font-light text-purple-500 italic selection:bg-white selection:text-purple-600 fira-code">
           {"<Devanshu/>"}
         </h1>
       </div>

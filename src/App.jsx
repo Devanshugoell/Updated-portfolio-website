@@ -6,7 +6,7 @@ import Projects from "./components/Projects";
 import Footer from "./components/Footer";
 import Preloader from "./components/Preloader";
 import { motion, AnimatePresence } from "framer-motion";
-// import Experience from "./components/Experience";
+import Experience from "./components/Experience";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -45,7 +45,7 @@ function App() {
             <Navbar />
             <Hero />
             <Technologies />
-            {/* <Experience /> */}
+            <Experience />
             <Projects />
             <Footer />
           </div>
