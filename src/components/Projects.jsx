@@ -26,12 +26,12 @@ const Projects = () => {
                     {project.title}
                   </h4>
                   <p className="mb-6 text-neutral-400">{project.description}</p>
-                  <div>
+                  <div className="flex gap-4">
                     <a
                       href="https://your-link-here.com"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className=" rounded bg-purple-600 p-1 sm:px-2 md:px-4 md:py-2 font-semibold text-white hover:text-purple-600 hover:border hover:border-purple-700 hover:bg-transparent border border-transparent"
+                      className="my-2 rounded bg-purple-600 py-1 px-2 sm:px-3 md:px-4 md:py-2 font-semibold text-white hover:text-purple-600 hover:border hover:border-purple-700 hover:bg-transparent border border-transparent"
                     >
                       Live Website
                     </a>
@@ -39,7 +39,7 @@ const Projects = () => {
                       href="https://your-link-here.com"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="m-2 rounded bg-purple-600 p-1 sm:px-2 md:px-4 md:py-2  font-semibold text-white hover:text-purple-600 hover:border hover:border-purple-700 hover:bg-transparent border border-transparent"
+                      className="my-2 rounded bg-purple-600 p-1 sm:px-2 md:px-4 md:py-2  font-semibold text-white hover:text-purple-600 hover:border hover:border-purple-700 hover:bg-transparent border border-transparent"
                     >
                       Source Code
                     </a>
