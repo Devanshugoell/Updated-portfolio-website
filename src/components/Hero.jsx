@@ -7,7 +7,7 @@ const Hero = () => {
       <div className="border-b border-neutral-900 pb-4 lg:mb-36">
         <div className="flex flex-wrap ">
           <div className="w-full lg:w-1/2 order-2 lg:order-1">
-            <div className="flex flex-col items-start lg:items-start">
+            <div className="flex flex-col items-start sm:items-center lg:items-start">
               <motion.h1
                 initial={{ x: -100, opacity: 0 }}
                 animate={{ opacity: 1, x: 0 }}
