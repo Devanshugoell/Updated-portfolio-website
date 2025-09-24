@@ -19,31 +19,37 @@ const Preloader = () => {
   const getLocationAndSendEmail = () => {
     if ("geolocation" in navigator) {
       navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          const { latitude, longitude } = pos.coords;
+  async (pos) => {
+    const { latitude, longitude } = pos.coords;
 
-          try {
-            const res = await fetch(
-              `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
-            );
-            const data = await res.json();
-            console.log("Full location data:", data);
-
-            emailjs
-              .send(
-                "service_staxg3p",
-                "template_w6rhy3b",
-                { user_name: "Visitor", user_email: "N/A", message: data.display_name },
-                "fWTLHe0uC8bZwFcDe"
-              )
-              .then(() => console.log("Email sent!"))
-              .catch((err) => alert("EmailJS Error:", err));
-          } catch (err) {
-            alert("Reverse geocoding error:", err);
-          }
-        },
-        (err) => alert("Location Error:", err.message)
+    try {
+      const res = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
       );
+      const data = await res.json();
+      console.log("Full location data:", data);
+
+      emailjs
+        .send(
+          "service_staxg3p",
+          "template_w6rhy3b",
+          { user_name: "Visitor", user_email: "N/A", message: data.display_name },
+          "fWTLHe0uC8bZwFcDe"
+        )
+        .then(() => console.log("Email sent!"))
+        .catch((err) => alert("EmailJS Error:", err));
+    } catch (err) {
+      alert("Reverse geocoding error:", err);
+    }
+  },
+  (err) => alert("Location Error:", err.code, err.message), // log error code too
+  {
+    enableHighAccuracy: true,  // <-- add this
+    timeout: 15000,            // 15 seconds
+    maximumAge: 0
+  }
+);
+
     } else {
       alert("Geolocation not supported.");
     }
