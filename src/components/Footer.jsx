@@ -3,14 +3,23 @@ import { motion } from "framer-motion";
 const Footer = () => {
   return (
     <>
-      <p className="mt-20 mb-10 text-center font-light text-4xl sm:text-5xl md:text-6xl">
+      <motion.p viewport={{ once: true }}
+        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: -100 }}
+        transition={{ duration: 1 }} className="my-10 lg:mt-20 mb-10 text-center font-light text-4xl sm:text-5xl md:text-6xl">
         Get in Touch
-      </p>
-      <p className="text-center font-thin text-xl sm:text-xl md:text-3xl">
+      </motion.p>
+      <motion.p viewport={{ once: true }}
+        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: -100 }}
+        transition={{ duration: 1 }} className="text-center font-thin text-xl sm:text-xl md:text-3xl">
         For any kind of query fill the form below.
-      </p>
+      </motion.p>
       <form className="flex flex-col gap-4 my-8 justify-center items-center w-full">
-        <input
+        <motion.input initial={{ x: -100, opacity: 0 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  transition={{ duration: 0.8, ease: "easeOut" }}
+  viewport={{ once: true }}
           type="text"
           className="
       rounded-xl 
@@ -23,7 +32,10 @@ const Footer = () => {
           placeholder="Enter Full Name"
         />
 
-        <input
+        <motion.input initial={{ x: 100, opacity: 0 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  transition={{ duration: 0.8, ease: "easeOut" }}
+  viewport={{ once: true }}
           type="text"
           className="
       rounded-xl 
@@ -36,7 +48,10 @@ const Footer = () => {
           placeholder="Enter Email"
         />
 
-        <textarea
+        <motion.textarea initial={{ x: -100, opacity: 0 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  transition={{ duration: 0.8, ease: "easeOut" }}
+  viewport={{ once: true }}
           rows="5"
           className="
       rounded-xl 
@@ -47,9 +62,9 @@ const Footer = () => {
       transition
     "
           placeholder="Enter Message"
-        ></textarea>
+        ></motion.textarea>
 
-        <motion.button
+        <button
           className="
       mx-auto 
       rounded 
@@ -70,7 +85,7 @@ const Footer = () => {
           }}
         >
           Submit
-        </motion.button>
+        </button>
       </form>
     </>
   );

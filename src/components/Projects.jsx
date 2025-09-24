@@ -1,12 +1,16 @@
 import { PROJECTS } from "../constants";
+import { motion } from "framer-motion";
 
 const Projects = () => {
   return (
     <>
       <div className="border-b border-neutral-900 pb-4 ">
-        <h2 className="my-20 text-center font-light text-4xl sm:text-5xl md:text-6xl">
+        <motion.h2 viewport={{ once: true }}
+        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: -100 }}
+        transition={{ duration: 1 }} className="my-10 lg:my-20 text-center font-light text-4xl sm:text-5xl md:text-6xl">
           Projects
-        </h2>
+        </motion.h2>
         <div>
           {PROJECTS.map((project, index) => {
             return (
@@ -14,14 +18,20 @@ const Projects = () => {
   key={index}
   className="mb-8 flex gap-8 flex-wrap justify-center lg:justify-around items-center"
 >
-                <div className="w-full lg:w-1/4">
+                <motion.div initial={{ x: -100, opacity: 0 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  transition={{ duration: 0.8, ease: "easeOut" }}
+  viewport={{ once: true }} className="w-full lg:w-1/4">
                   <img
                     src={project.image}
                     alt={project.title}
                     className="rounded-xl mx-auto h-full mt-auto cursor-pointer"
                   />
-                </div>
-                <div className="w-full lg:max-w-xl lg:w-3/4 flex flex-col">
+                </motion.div>
+                <motion.div  initial={{ x: 100, opacity: 0 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  transition={{ duration: 0.8, ease: "easeOut" }}
+  viewport={{ once: true }}  className="w-full lg:max-w-xl lg:w-3/4 flex flex-col">
                   <h4 className="mb-4 font-semibold text-2xl">
                     {project.title}
                   </h4>
@@ -44,7 +54,7 @@ const Projects = () => {
                       Source Code
                     </a>
                   </div>
-                </div>
+                </motion.div>
               </div>
             );
           })}
