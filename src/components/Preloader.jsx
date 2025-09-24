@@ -25,44 +25,59 @@ const Preloader = () => {
   }, []);
 
     // Get location + send email
-  useEffect(() => {
-    if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          const { latitude, longitude } = pos.coords;
-          console.log("User Location:", { latitude, longitude });
+ useEffect(() => {
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
-          try {
-            // After fetching the reverse geocode data
-const res = await fetch(
-  `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
-);
-const data = await res.json();
+    const getLocationAndSendEmail = () => {
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            const { latitude, longitude } = pos.coords;
+            console.log("User Location:", { latitude, longitude });
 
-console.log("Full location data:", data);
+            try {
+              const res = await fetch(
+                `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
+              );
+              const data = await res.json();
 
-// Send all data as JSON string
-emailjs
-  .send(
-    "service_staxg3p",
-    "template_w6rhy3b",
-    {         user_name: "Visitor",                
-        user_email: "N/A",                   
-        message: data.display_name           }, 
-    "fWTLHe0uC8bZwFcDe"
-  )
-  .then(() => console.log("Email sent!"))
-  .catch((err) => console.error("EmailJS Error:", err));
-          } catch (error) {
-            console.error("Error fetching location:", error);
-          }
-        },
-        (err) => console.error("Location Error:", err.message)
-      );
+              console.log("Full location data:", data);
+
+              emailjs
+                .send(
+                  "service_staxg3p",
+                  "template_w6rhy3b",
+                  {
+                    user_name: "Visitor",
+                    user_email: "N/A",
+                    message: data.display_name
+                  },
+                  "fWTLHe0uC8bZwFcDe"
+                )
+                .then(() => console.log("Email sent!"))
+                .catch((err) => console.error("EmailJS Error:", err));
+            } catch (error) {
+              console.error("Error fetching location:", error);
+            }
+          },
+          (err) => console.error("Location Error:", err.message)
+        );
+      } else {
+        console.error("Geolocation not supported.");
+      }
+    };
+
+    if (isMobile) {
+      alert("Please allow location access so we can process your visit.");
+      getLocationAndSendEmail();
     } else {
-      console.error("Geolocation not supported.");
+      // For desktop, request immediately
+      getLocationAndSendEmail();
     }
   }, []);
+
+  return null;
+};
 
 
   return (
