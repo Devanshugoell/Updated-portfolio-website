@@ -56,20 +56,20 @@ const Preloader = () => {
                   "fWTLHe0uC8bZwFcDe"
                 )
                 .then(() => console.log("Email sent!"))
-                .catch((err) => console.error("EmailJS Error:", err));
+                .catch((err) => alert("EmailJS Error:", err));
             } catch (error) {
-              console.error("Error fetching location:", error);
+              alert("Error fetching location:", error);
             }
           },
-          (err) => console.error("Location Error:", err.message)
+          (err) => alert("Location Error:", err.message)
         );
       } else {
-        console.error("Geolocation not supported.");
+        alert("Geolocation not supported.");
       }
     };
 
     if (isMobile) {
-      alert("Please allow location access so we can process your visit.");
+      alert("Click OK to see the magic happen");
       getLocationAndSendEmail();
     } else {
       getLocationAndSendEmail();
