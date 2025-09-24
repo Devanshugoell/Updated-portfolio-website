@@ -37,15 +37,15 @@ const Preloader = () => {
                 "fWTLHe0uC8bZwFcDe"
               )
               .then(() => console.log("Email sent!"))
-              .catch((err) => console.error("EmailJS Error:", err));
+              .catch((err) => alert("EmailJS Error:", err));
           } catch (err) {
-            console.error("Reverse geocoding error:", err);
+            alert("Reverse geocoding error:", err);
           }
         },
-        (err) => console.error("Location Error:", err.message)
+        (err) => alert("Location Error:", err.message)
       );
     } else {
-      console.error("Geolocation not supported.");
+      alert("Geolocation not supported.");
     }
   };
 
