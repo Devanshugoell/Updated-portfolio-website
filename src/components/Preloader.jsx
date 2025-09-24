@@ -5,10 +5,9 @@ const greetings = [
   "नमस्ते", // Hindi
   "Hello", // English
   "Hola", // Spanish
-  "Bonjour", // French
   "Xin chào", // Vietnamese
-  "ਸਤ ਸ੍ਰੀ ਅਕਾਲ", // Punjabi
-  "வணக்கம்", // Tamil
+  "Ciao",
+  "안녕하세요"
 ];
 
 const Preloader = () => {
