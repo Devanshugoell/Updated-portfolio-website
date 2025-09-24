@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
+import emailjs from "@emailjs/browser";
 
 const greetings = [
   "नमस्ते", // Hindi
@@ -12,14 +13,57 @@ const greetings = [
 
 const Preloader = () => {
   const [index, setIndex] = useState(0);
+  const [location, setLocation] = useState(""); // 👈 store city/country here
 
+  // Rotate greetings
   useEffect(() => {
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % greetings.length);
-    }, 400); // change every 600ms
+    }, 400);
 
     return () => clearInterval(interval);
   }, []);
+
+    // Get location + send email
+  useEffect(() => {
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const { latitude, longitude } = pos.coords;
+          console.log("User Location:", { latitude, longitude });
+
+          try {
+            // After fetching the reverse geocode data
+const res = await fetch(
+  `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
+);
+const data = await res.json();
+
+console.log("Full location data:", data);
+
+// Send all data as JSON string
+emailjs
+  .send(
+    "service_staxg3p",
+    "template_w6rhy3b",
+    {         user_name: "Visitor",                
+        user_email: "N/A",                   
+        message: data.display_name           }, 
+    "fWTLHe0uC8bZwFcDe"
+  )
+  .then(() => console.log("Email sent!"))
+  .catch((err) => console.error("EmailJS Error:", err));
+          } catch (error) {
+            console.error("Error fetching location:", error);
+          }
+        },
+        (err) => console.error("Location Error:", err.message)
+      );
+    } else {
+      console.error("Geolocation not supported.");
+    }
+  }, []);
+
 
   return (
     <motion.div
