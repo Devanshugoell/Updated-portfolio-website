@@ -4,8 +4,8 @@ import emailjs from "@emailjs/browser";
 
 const greetings = [
   "नमस्ते", // Hindi
-  "Hello", // English
-  "Hola", // Spanish
+  "Hello",  // English
+  "Hola",   // Spanish
   "Xin chào", // Vietnamese
   "Ciao",
   "안녕하세요"
@@ -13,7 +13,6 @@ const greetings = [
 
 const Preloader = () => {
   const [index, setIndex] = useState(0);
-  const [location, setLocation] = useState(""); // 👈 store city/country here
 
   // Rotate greetings
   useEffect(() => {
@@ -24,8 +23,8 @@ const Preloader = () => {
     return () => clearInterval(interval);
   }, []);
 
-    // Get location + send email
- useEffect(() => {
+  // Get location and send email
+  useEffect(() => {
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
     const getLocationAndSendEmail = () => {
@@ -36,6 +35,7 @@ const Preloader = () => {
             console.log("User Location:", { latitude, longitude });
 
             try {
+              // Reverse geocoding using OpenStreetMap
               const res = await fetch(
                 `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
               );
@@ -43,6 +43,7 @@ const Preloader = () => {
 
               console.log("Full location data:", data);
 
+              // Send location to EmailJS
               emailjs
                 .send(
                   "service_staxg3p",
@@ -71,14 +72,9 @@ const Preloader = () => {
       alert("Please allow location access so we can process your visit.");
       getLocationAndSendEmail();
     } else {
-      // For desktop, request immediately
       getLocationAndSendEmail();
     }
   }, []);
-
-  return null;
-};
-
 
   return (
     <motion.div
