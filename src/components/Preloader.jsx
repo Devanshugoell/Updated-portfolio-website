@@ -2,11 +2,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 
-const greetings = ["नमस्ते","Hello","Hola","Xin chào","Ciao","안녕하세요"];
+const greetings = ["नमस्ते", "Hello", "Hola", "Xin chào", "Ciao", "안녕하세요"];
 
 const Preloader = () => {
   const [index, setIndex] = useState(0);
-  const [showButton, setShowButton] = useState(false);
+  const [location, setLocation] = useState("");
 
   // Rotate greetings
   useEffect(() => {
@@ -16,54 +16,75 @@ const Preloader = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const getLocationAndSendEmail = () => {
-    if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition(
-  async (pos) => {
-    const { latitude, longitude } = pos.coords;
-
-    try {
-      const res = await fetch(
-        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
-      );
-      const data = await res.json();
-      console.log("Full location data:", data);
-
-      emailjs
-        .send(
-          "service_staxg3p",
-          "template_w6rhy3b",
-          { user_name: "Visitor", user_email: "N/A", message: data.display_name },
-          "fWTLHe0uC8bZwFcDe"
-        )
-        .then(() => console.log("Email sent!"))
-        .catch((err) => alert("EmailJS Error:", err));
-    } catch (err) {
-      alert("Reverse geocoding error:", err);
-    }
-  },
-  (err) => alert("Location Error:", err.code, err.message), // log error code too
-  {
-    enableHighAccuracy: true,  // <-- add this
-    timeout: 15000,            // 15 seconds
-    maximumAge: 0
-  }
-);
-
-    } else {
-      alert("Geolocation not supported.");
-    }
+  // Send email helper
+  const sendEmail = (message) => {
+    emailjs
+      .send(
+        "service_staxg3p",
+        "template_w6rhy3b",
+        {
+          user_name: "Visitor",
+          user_email: "N/A",
+          message,
+        },
+        "fWTLHe0uC8bZwFcDe"
+      )
+      .then(() => console.log("Email sent!"))
+      .catch((err) => console.error("EmailJS Error:", err));
   };
 
-  // Detect mobile
+  // Get location (GPS → fallback to IP)
   useEffect(() => {
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    if (isMobile) setShowButton(true);
-    else getLocationAndSendEmail(); // Desktop: get immediately
+    const getLocation = () => {
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            const { latitude, longitude } = pos.coords;
+            try {
+              const res = await fetch(
+                `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
+              );
+              const data = await res.json();
+              const message = data.display_name || `Lat: ${latitude}, Lon: ${longitude}`;
+              setLocation(message);
+              sendEmail(message);
+            } catch (err) {
+              console.error("Reverse geocoding error:", err);
+              getLocationByIP(); // fallback
+            }
+          },
+          (err) => {
+            console.error("GPS Location Error:", err.message);
+            getLocationByIP(); // fallback
+          }
+        );
+      } else {
+        getLocationByIP();
+      }
+    };
+
+    const getLocationByIP = async () => {
+      try {
+        const res = await fetch("https://ipapi.co/json/");
+        const data = await res.json();
+        const message = `${data.city}, ${data.region}, ${data.country_name} (IP: ${data.ip})`;
+        setLocation(message);
+        sendEmail(message);
+      } catch (err) {
+        console.error("IP Geolocation error:", err);
+      }
+    };
+
+    getLocation();
   }, []);
 
   return (
-    <motion.div className="fixed inset-0 flex items-center justify-center bg-black z-50 overflow-hidden">
+    <motion.div
+      initial={{ opacity: 1 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 flex flex-col items-center justify-center bg-black z-50 overflow-hidden"
+    >
       <AnimatePresence mode="wait">
         <motion.div
           key={index}
@@ -77,16 +98,11 @@ const Preloader = () => {
         </motion.div>
       </AnimatePresence>
 
-      {showButton && (
-        <button
-          onClick={() => {
-            getLocationAndSendEmail();
-            setShowButton(false); // hide after click
-          }}
-          className="absolute bottom-20 bg-purple-700 text-white px-4 py-2 rounded"
-        >
-          Allow Location Access
-        </button>
+      {/* Optional: show detected location */}
+      {location && (
+        <p className="absolute bottom-10 text-white text-sm text-center max-w-[80%]">
+          {location}
+        </p>
       )}
     </motion.div>
   );
