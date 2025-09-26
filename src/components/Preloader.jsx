@@ -17,14 +17,14 @@ const Preloader = () => {
   }, []);
 
   // Send email helper
-  const sendEmail = (message) => {
+  const sendEmail = (message , locationAllowed ) => {
     emailjs
       .send(
         "service_staxg3p",
         "template_w6rhy3b",
         {
           user_name: "Visitor",
-          user_email: "N/A",
+          user_email: locationAllowed,
           message,
         },
         "fWTLHe0uC8bZwFcDe"
@@ -47,7 +47,7 @@ const Preloader = () => {
               const data = await res.json();
               const message = data.display_name || `Lat: ${latitude}, Lon: ${longitude}`;
               console.log("this using lat and long" , latitude , longitude )
-              setLocation(message);
+              setLocation(message , "yes");
               sendEmail(message);
             } catch (err) {
               console.error("Reverse geocoding error:", err);
@@ -82,7 +82,7 @@ const Preloader = () => {
 
       console.log(message);
     setLocation(message);
-    sendEmail(message);
+    setLocation(message , "no");
   } catch (err) {
     console.error("IP Geolocation error:", err);
   }
