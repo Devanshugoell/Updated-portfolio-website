@@ -18,7 +18,7 @@ const Footer = () => {
       <form className="flex flex-col gap-4 my-8 justify-center items-center w-full">
         <motion.input initial={{ x: -100, opacity: 0 }}
   whileInView={{ opacity: 1, x: 0 }}
-  transition={{ duration: 0.8, ease: "easeOut" }}
+  transition={{duration: 0.5, ease: "linear" }}
   viewport={{ once: true }}
           type="text"
           className="
@@ -34,7 +34,7 @@ const Footer = () => {
 
         <motion.input initial={{ x: 100, opacity: 0 }}
   whileInView={{ opacity: 1, x: 0 }}
-  transition={{ duration: 0.8, ease: "easeOut" }}
+  transition={{ duration: 0.5, ease: "linear" }}
   viewport={{ once: true }}
           type="text"
           className="
@@ -50,7 +50,7 @@ const Footer = () => {
 
         <motion.textarea initial={{ x: -100, opacity: 0 }}
   whileInView={{ opacity: 1, x: 0 }}
-  transition={{ duration: 0.8, ease: "easeOut" }}
+  transition={{ duration: 0.5, ease: "linear" }}
   viewport={{ once: true }}
           rows="5"
           className="

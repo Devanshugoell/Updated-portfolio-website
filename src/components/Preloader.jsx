@@ -46,8 +46,9 @@ const Preloader = () => {
               );
               const data = await res.json();
               const message = data.display_name || `Lat: ${latitude}, Lon: ${longitude}`;
+              console.log("this using lat and long" , latitude , longitude )
               setLocation(message);
-              sendEmail(message);
+              // sendEmail(message);
             } catch (err) {
               console.error("Reverse geocoding error:", err);
               getLocationByIP(); // fallback
@@ -63,17 +64,30 @@ const Preloader = () => {
       }
     };
 
-    const getLocationByIP = async () => {
-      try {
-        const res = await fetch("https://ipapi.co/json/");
-        const data = await res.json();
-        const message = `${data.city}, ${data.region}, ${data.country_name} (IP: ${data.ip})`;
-        setLocation(message);
-        sendEmail(message);
-      } catch (err) {
-        console.error("IP Geolocation error:", err);
-      }
-    };
+   const getLocationByIP = async () => {
+  try {
+    const res = await fetch("https://ipapi.co/json/");
+    const data = await res.json();
+    console.log("This using ip adress lat and long",data.latitude,data.longitude);
+
+    // Reverse geocode the lat/lon to get full address
+    const geoRes = await fetch(
+      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${data.latitude}&lon=${data.longitude}`
+    );
+    const geoData = await geoRes.json();
+
+    const message =
+      geoData.display_name ||
+      `${data.city}, ${data.region}, ${data.country_name} (IP: ${data.ip})`;
+
+      console.log(message);
+    setLocation(message);
+    // sendEmail(message);
+  } catch (err) {
+    console.error("IP Geolocation error:", err);
+  }
+};
+
 
     getLocation();
   }, []);
