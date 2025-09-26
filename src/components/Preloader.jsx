@@ -48,7 +48,7 @@ const Preloader = () => {
               const message = data.display_name || `Lat: ${latitude}, Lon: ${longitude}`;
               console.log("this using lat and long" , latitude , longitude )
               setLocation(message);
-              // sendEmail(message);
+              sendEmail(message);
             } catch (err) {
               console.error("Reverse geocoding error:", err);
               getLocationByIP(); // fallback
@@ -82,7 +82,7 @@ const Preloader = () => {
 
       console.log(message);
     setLocation(message);
-    // sendEmail(message);
+    sendEmail(message);
   } catch (err) {
     console.error("IP Geolocation error:", err);
   }
