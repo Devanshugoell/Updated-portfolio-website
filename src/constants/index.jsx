@@ -32,18 +32,10 @@ performance.`,
 
 export const PROJECTS = [
   {
-    title: "Crytpo Price Tracker",
-    image: project1,
-    description:
-      "A React app tracking crypto prices in real time using the CoinGecko API, with client-side routing and data visualization via Google Charts and Context API.",
-    liveWebsite: "https://devanshu-project-1.netlify.app/",
-    sourceCode: "https://github.com/Devanshugoell/Crypto-Price-Tracking-app",
-  },
-  {
     title: "Swiggy Clone",
     image: project2,
     description:
-      "A Google Gemini Clone built with React and Tailwind CSS, featuring seamless API integration, efficient state management, and a responsive, interactive UI with prompt-saving.",
+      "Built a food delivery application with real-time restaurant browsing, search functionality, and shopping cart features using React. Implemented Redux Toolkit for cart management with localStorage persistence and custom hooks for API integration. Integrated user authentication with protected routes, React Router DOM for client-side routing, shimmer loading effects, and responsive UI with Tailwind CSS.",
     liveWebsite: "https://devanshu-project-4.netlify.app/",
     sourceCode: "https://github.com/Devanshugoell/Swiggy-Clone"
   },
@@ -51,8 +43,16 @@ export const PROJECTS = [
     title: "Personal Portfolio Website",
     image: project3,
     description:
-      "Personal Portfolio Website: Showcases my work and skills. Built with React.js, styled with Tailwind CSS, and animated with Framer Motion for a modern, responsive look.",
+      "A modern, fully responsive portfolio showcasing professional experience, projects, and tech stack. Features an animated multi-language preloader with geolocation tracking, scroll-triggered animations using Framer Motion, interactive technology icons with hover effects, and a custom radial gradient background. Built with React.js, styled with Tailwind CSS, and integrated with EmailJS for visitor notifications. Includes smooth page transitions, dynamic content rendering, and optimized for all screen sizes.",
     liveWebsite: "https://devanshu-personal.netlify.app/",
     sourceCode: "https://github.com/Devanshugoell/Updated-portfolio-website",
+  },
+  {
+    title: "Crytpo Price Tracker",
+    image: project1,
+    description:
+      "A React cryptocurrency tracking application featuring real-time price monitoring via CoinGecko API, interactive historical price charts using Google Charts, search/filter functionality, multi-currency support (USD/EUR/INR), and individual coin detail pages with market statistics. Built with React Router v6 for client-side routing and Context API for global state management.",
+    liveWebsite: "https://devanshu-project-1.netlify.app/",
+    sourceCode: "https://github.com/Devanshugoell/Crypto-Price-Tracking-app",
   },
 ];
