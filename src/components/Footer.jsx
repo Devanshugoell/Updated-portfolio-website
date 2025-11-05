@@ -27,7 +27,7 @@ const Footer = () => {
       w-[90vw] sm:w-[80vw] md:w-[70vw] lg:w-[60vw] xl:w-[50vw] 
       max-w-xl 
       focus:outline-none focus:ring-2 focus:ring-purple-500
-      transition
+      transition text-black
     "
           placeholder="Enter Full Name"
         />
@@ -43,7 +43,7 @@ const Footer = () => {
       w-[90vw] sm:w-[80vw] md:w-[70vw] lg:w-[60vw] xl:w-[50vw] 
       max-w-xl 
       focus:outline-none focus:ring-2 focus:ring-purple-500
-      transition
+      transition text-black
     "
           placeholder="Enter Email"
         />
@@ -59,7 +59,7 @@ const Footer = () => {
       w-[90vw] sm:w-[80vw] md:w-[70vw] lg:w-[60vw] xl:w-[50vw] 
       max-w-xl 
       focus:outline-none focus:ring-2 focus:ring-purple-500
-      transition
+      transition text-black
     "
           placeholder="Enter Message"
         ></motion.textarea>
@@ -81,7 +81,7 @@ const Footer = () => {
     "
           onClick={(e) => {
             e.preventDefault();
-            alert("Form submission is currently disabled.");
+            alert("Form submission is currently disabled due to personal reasons.");
           }}
         >
           Submit
