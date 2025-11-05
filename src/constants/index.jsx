@@ -1,5 +1,5 @@
 import project1 from "../assets/projects/CryptoPriceTrackerImg.png";
-import project2 from "../assets/projects/GeminiImg.png";
+import project2 from "../assets/projects/SwiggyClone.png";
 import project3 from "../assets/projects/PersonalPortfolio.png";
 
 export const EXPERIENCES = [
@@ -36,23 +36,23 @@ export const PROJECTS = [
     image: project1,
     description:
       "A React app tracking crypto prices in real time using the CoinGecko API, with client-side routing and data visualization via Google Charts and Context API.",
-    liveWebsite: "https://gemini-clone-phi.vercel.app/",
-    sourceCode: "https://gemini-clone-phi.vercel.app/",
+    liveWebsite: "https://devanshu-project-1.netlify.app/",
+    sourceCode: "https://github.com/Devanshugoell/Crypto-Price-Tracking-app",
   },
   {
-    title: "Gemini Clone",
+    title: "Swiggy Clone",
     image: project2,
     description:
       "A Google Gemini Clone built with React and Tailwind CSS, featuring seamless API integration, efficient state management, and a responsive, interactive UI with prompt-saving.",
-    liveWebsite: "https://gemini-clone-phi.vercel.app/",
-    sourceCode: "https://gemini-clone-phi.vercel.app/",
+    liveWebsite: "https://devanshu-project-4.netlify.app/",
+    sourceCode: "https://github.com/Devanshugoell/Swiggy-Clone"
   },
   {
     title: "Personal Portfolio Website",
     image: project3,
     description:
       "Personal Portfolio Website: Showcases my work and skills. Built with React.js, styled with Tailwind CSS, and animated with Framer Motion for a modern, responsive look.",
-    liveWebsite: "https://gemini-clone-phi.vercel.app/",
-    sourceCode: "https://gemini-clone-phi.vercel.app/",
+    liveWebsite: "https://devanshu-personal.netlify.app/",
+    sourceCode: "https://github.com/Devanshugoell/Updated-portfolio-website",
   },
 ];
